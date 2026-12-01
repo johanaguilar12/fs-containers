@@ -1,0 +1,71 @@
+$ docker start -i practical_hofstadter
+root@ea4e362d7431:/# apt-get -y install curl
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Solving dependencies... Done
+The following additional packages will be installed:
+  bash-completion ca-certificates krb5-locales libbrotli1 libcurl4t64 libffi8
+  libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0 libk5crypto3
+  libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2 libnettle8t64
+  libnghttp2-14 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules
+  libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5 openssl
+  publicsuffix
+The following NEW packages will be installed:
+  bash-completion ca-certificates curl krb5-locales libbrotli1 libcurl4t64
+  libffi8 libgnutls30t64 libgssapi-krb5-2 libhogweed6t64 libidn2-0
+  libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-common libldap2
+  libnettle8t64 libnghttp2-14 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2
+  libsasl2-modules libsasl2-modules-db libssh2-1t64 libtasn1-6 libunistring5
+  openssl publicsuffix
+0 upgraded, 30 newly installed, 0 to remove and 4 not upgraded.
+Need to get 6472 kB of archives.
+After this operation, 21.1 MB of additional disk space will be used.
+Fetched 6472 kB in 1s (6120 kB/s)
+Updating certificates in /etc/ssl/certs...
+112 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up libcurl4t64:arm64 (8.18.0-1ubuntu2.8) ...
+Setting up curl (8.18.0-1ubuntu2.8) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
+root@ea4e362d7431:/# curl -sL https://deb.nodesource.com/setup_24.x | bash
+2026-12-01 16:59:32 - Installing pre-requisites
+Hit:1 http://security.ubuntu.com/ubuntu resolute-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease
+Get:5 https://deb.nodesource.com/node_24.x nodistro InRelease [12.1 kB]
+Get:6 https://deb.nodesource.com/node_24.x nodistro/main arm64 Packages [11.4 kB]
+Reading package lists...
+Building dependency tree...
+Reading state information...
+2026-12-01 16:59:34 - Repository configured successfully.
+2026-12-01 16:59:34 - To install Node.js, run: apt install nodejs -y
+2026-12-01 16:59:34 - You can use N|solid Runtime as a node.js alternative
+2026-12-01 16:59:34 - To install N|solid Runtime, run: apt install nsolid -y
+root@ea4e362d7431:/# DEBIAN_FRONTEND=noninteractive apt install -y nodejs
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+Installing:
+  nodejs
+Installing dependencies:
+  libexpat1              media-types      python3.14
+  libpython3-stdlib      netbase          python3.14-minimal
+  libpython3.14-minimal  python3          tzdata
+  libpython3.14-stdlib   python3-minimal
+Preparing to unpack .../nodejs_24.23.0-1nodesource1_arm64.deb ...
+Unpacking nodejs (24.23.0-1nodesource1) ...
+Setting up tzdata (2026f-0ubuntu0.26.04.1) ...
+Current default time zone: 'Etc/UTC'
+Setting up python3 (3.14.3-0ubuntu2) ...
+Setting up nodejs (24.23.0-1nodesource1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.4) ...
+root@ea4e362d7431:/# node -v
+v24.23.0
+root@ea4e362d7431:/# node /usr/src/app/index.js
+Hello World
+root@ea4e362d7431:/# exit
+exit
